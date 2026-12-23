@@ -1,68 +1,61 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { LinkedInFeed } from "@/components/LinkedInFeed";
-import { formatDate, posts } from "@/content/posts";
+import { highlights, numbers, organisations, statisticsUrl, studySource } from "@/content/ecosystem";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
-
-const numbers = [
-  ["3,000+", "Startups"],
-  ["20+", "Unicorns"],
-  ["€1.6B", "VC Invested (2023)"],
-  ["50,000+", "Startup employees"],
-];
-
-const reasons = [
-  ["World-class ecosystem", "Helsinki ranks among the top startup hubs in Europe, with a dense network of accelerators, co-working spaces, and deep tech talent."],
-  ["Government-backed support", "Business Finland provides grants, loans, and internationalisation funding to early-stage and growth companies across all sectors."],
-  ["Nordic work culture", "Flat hierarchies, trust-based management, and one of the world's best work-life balances make Finland a magnet for global talent."],
-];
 
 export default function Home() {
   return (
     <>
       <section className="wrap sf-hero">
-        <p className="eyebrow">Finland's startup environment</p>
-        <h1>Startup <em>Finland</em></h1>
+        <h1>The Finnish <em>startup ecosystem</em> in one place</h1>
         <p className="lead">
-          Finland is one of Europe's most exciting startup destinations — combining world-leading education, a thriving
-          tech community, and strong public investment in innovation.
+          Startup Finland brings together the key figures, the national organisations and the latest news of Finland's
+          startup ecosystem.
         </p>
         <div className="sf-actions">
-          <a className="sf-btn" href="https://www.startupfinland.fi">Explore the ecosystem</a>
-          <a className="sf-btn sf-btn--secondary" href="https://www.businessfinland.fi">Business Finland</a>
+          <a className="sf-btn" href="#ecosystem">Meet the organisations</a>
+          <a className="sf-btn sf-btn--secondary" href={statisticsUrl}>Explore the statistics</a>
         </div>
       </section>
 
-      <section className="wrap" aria-label="Finland in numbers">
-        <dl className="numbers">
-          {numbers.map(([value, label]) => (
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="wrap section" id="why-finland">
-        <h2 className="headline-1">Why build in Finland?</h2>
-        <div className="cards">
-          {reasons.map(([title, copy]) => (
-            <div className="sf-feature" key={title}><h3>{title}</h3><p>{copy}</p></div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section section--soft" id="articles">
-        <div className="wrap">
-          <h2 className="headline-1">Latest articles</h2>
-          <div className="posts">
-            {posts.map((post) => (
-              <article className="post" key={post.slug}>
-                <time dateTime={post.date}>{formatDate(post.date)}</time>
-                <h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3>
-                <p>{post.description}</p>
-              </article>
+      <section className="wrap" id="highlights">
+        <h2 className="headline-1">Highlights</h2>
+        <div className="numbers on-brand">
+          <dl>
+            {numbers.map(({ value, label }) => (
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
             ))}
-          </div>
+          </dl>
+          <p>Source: <a href={studySource.url}>{studySource.name}</a>, {studySource.published}</p>
+        </div>
+        <div className="cards">
+          {highlights.map(({ title, text, source, url }) => (
+            <div className="sf-feature" key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <p className="source">Source: <a href={url}>{source}</a></p>
+            </div>
+          ))}
+        </div>
+        <p className="more">
+          The Finnish Startup Community publishes figures for several years: <a href={statisticsUrl}>see all startup statistics</a>.
+        </p>
+      </section>
+
+      <section className="section section--soft" id="ecosystem">
+        <div className="wrap">
+          <h2 className="headline-1">National organisations</h2>
+          <p className="lead section-lead">The main organisations that work for startups across Finland. Each one is independent of Startup Finland.</p>
+          <ul className="orgs">
+            {organisations.map(({ name, fullName, text, url, link }) => (
+              <li key={name}>
+                <div><h3>{name}</h3>{fullName && <p className="org-name">{fullName}</p>}</div>
+                <p>{text}</p>
+                <a href={url} aria-label={`${name}: ${link}`}>{link}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

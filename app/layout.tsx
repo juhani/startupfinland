@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://startupfinland.com"),
   title: { default: "Startup Finland", template: "%s | Startup Finland" },
   description:
-    "Finland is one of Europe's most exciting startup destinations — combining world-leading education, a thriving tech community, and strong public investment in innovation.",
+    "The key figures, national organisations and latest news of the Finnish startup ecosystem in one place.",
   openGraph: { siteName: "Startup Finland", type: "website", locale: "en_GB" },
   twitter: { card: "summary_large_image" },
 };

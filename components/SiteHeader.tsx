@@ -6,9 +6,10 @@ import { useRef } from "react";
 function Links({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <>
-      <Link href="/#why-finland" onClick={onNavigate}>Why Finland</Link>
-      <Link href="/#articles" onClick={onNavigate}>Articles</Link>
-      <a href="https://www.businessfinland.fi">Business Finland</a>
+      <Link href="/#highlights" onClick={onNavigate}>Highlights</Link>
+      <Link href="/#ecosystem" onClick={onNavigate}>Organisations</Link>
+      <Link href="/#linkedin" onClick={onNavigate}>News</Link>
+      <Link href="/about" onClick={onNavigate}>About us</Link>
       <a className="sf-to-100" href="https://startup100.net">Startup100</a>
     </>
   );
