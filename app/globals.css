@@ -140,3 +140,8 @@ a:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* Balancing would split compounds such as "Remote-First" across lines */
 .article h1, .post h3 { text-wrap: wrap; }
+
+/* LinkedIn feed */
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-12) var(--space-28); }
+.to-100 { color: var(--bridge-purple); font-weight: 600; }
+.feed { margin-top: var(--space-28); }

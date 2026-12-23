@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LinkedInFeed } from "@/components/LinkedInFeed";
 import { formatDate, posts } from "@/content/posts";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -64,6 +65,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <LinkedInFeed />
     </>
   );
 }
