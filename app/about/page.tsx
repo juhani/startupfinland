@@ -38,6 +38,14 @@ export default function About() {
             Startup Finland ry is based in Helsinki. It was registered in 2014 as Startup100 ry and took its current name
             in 2020. Business ID 2645125-6.
           </p>
+          <h2>Contact</h2>
+          <p>
+            Juhani Polkko, Founder &amp; Chairman
+            <br />
+            <a href="mailto:juhani@startupfinland.com">juhani@startupfinland.com</a>
+            <br />
+            <a href="tel:+358405430825">+358 40 543 0825</a>
+          </p>
         </div>
       </article>
     </div>

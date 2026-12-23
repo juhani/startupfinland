@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <>
       <section className="wrap sf-hero">
-        <h1>The Finnish <em>startup ecosystem</em> in one place</h1>
+        <h1>Welcome to <em>Startup Finland</em></h1>
         <p className="lead">
           Startup Finland brings together the key figures, the national organisations and the latest news of Finland's
           startup ecosystem.
@@ -45,7 +45,7 @@ export default function Home() {
 
       <section className="section section--soft" id="ecosystem">
         <div className="wrap">
-          <h2 className="headline-1">National organisations</h2>
+          <h2 className="headline-1">Startup Finland ecosystem</h2>
           <p className="lead section-lead">The main organisations that work for startups across Finland. Each one is independent of Startup Finland.</p>
           <ul className="orgs">
             {organisations.map(({ name, fullName, text, url, link }) => (

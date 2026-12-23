@@ -162,6 +162,10 @@ a:hover { color: var(--ink); }
 .orgs .org-name { font-size: 14px; line-height: 1.45; margin-top: 4px; }
 .orgs a { font-weight: 600; justify-self: end; }
 .sf-footer p + p { margin-top: var(--space-8); }
+.sf-partners { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-20) var(--space-28); padding-top: var(--space-28); border-top: 1px solid rgb(255 255 255 / 0.3); }
+.sf-partners ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-20) var(--space-28); }
+.sf-partners a { display: flex; align-items: center; gap: var(--space-12); font-size: 15px; font-weight: 600; }
+.sf-partners img { border-radius: 8px; }
 @media (max-width: 960px) {
   .orgs li { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); row-gap: var(--space-12); }
   .orgs a { grid-column: 2; justify-self: start; }
