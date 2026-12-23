@@ -1,10 +1,5 @@
 import Link from "next/link";
 
-const partners = [
-  { name: "San Francisco Agency", url: "https://sanfrancisco.fi", logo: "/partners/san-francisco-agency.png" },
-  { name: "E28 Community", url: "https://e28.fi", logo: "/partners/e28-community.png" },
-];
-
 export function SiteFooter() {
   return (
     <footer className="sf-footer on-brand">
@@ -18,11 +13,14 @@ export function SiteFooter() {
         <div className="sf-partners">
           <p>In partnership with</p>
           <ul>
-            {partners.map(({ name, url, logo }) => (
-              <li key={name}>
-                <a href={url}><img src={logo} alt="" width={48} height={48} loading="lazy" />{name}</a>
-              </li>
-            ))}
+            <li>
+              <a href="https://sanfrancisco.fi">
+                <img className="wordmark" src="/partners/sfa-line-white.png" alt="San Francisco Agency" width={241} height={24} loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="https://e28.fi"><img src="/partners/e28-community.png" alt="" width={48} height={48} loading="lazy" />E28 Community</a>
+            </li>
           </ul>
         </div>
       </div>
